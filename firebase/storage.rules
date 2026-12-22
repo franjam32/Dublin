@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function memberPath(trip) {return /databases/(default)/documents/trips/$(trip)/members/$(request.auth.token.email);}
+    function member(trip) {return request.auth != null && request.auth.token.email_verified == true && request.auth.token.firebase.sign_in_provider == 'google.com' && firestore.exists(memberPath(trip)) && firestore.get(memberPath(trip)).data.active == true;}
+    function editor(trip) {return member(trip) && firestore.get(memberPath(trip)).data.role == 'editor';}
+    match /trips/{trip}/documents/{id} {
+      allow get: if member(trip);
+      allow list: if false;
+      allow create: if editor(trip) && request.resource.size < 15728641 && request.resource.contentType.matches('application/pdf|image/(jpeg|png|webp)');
+      allow update, delete: if false;
+    }
+    match /{all=**} {allow read, write: if false;}
+  }
+}

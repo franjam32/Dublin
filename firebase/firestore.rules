@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function googleVerified() { return request.auth != null && request.auth.token.email_verified == true && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    function memberPath(trip) { return /databases/$(database)/documents/trips/$(trip)/members/$(request.auth.token.email); }
+    function member(trip) { return googleVerified() && exists(memberPath(trip)) && get(memberPath(trip)).data.active == true; }
+    function editor(trip) { return member(trip) && get(memberPath(trip)).data.role == 'editor'; }
+    function validState() {return request.resource.data.keys().hasOnly(['rev','payload','updatedAt','updatedBy']) && request.resource.data.rev is int && request.resource.data.rev > 0 && request.resource.data.payload is map && request.resource.data.payload.version == 2 && request.resource.data.updatedBy == request.auth.uid && request.resource.data.updatedAt == request.time; }
+    match /trips/{trip}/members/{email} { allow get: if googleVerified() && request.auth.token.email == email; allow list, write: if false; }
+    match /trips/{trip}/state/current {
+      allow get: if member(trip);
+      allow list: if false;
+      allow create: if editor(trip) && validState() && request.resource.data.rev == 1;
+      allow update: if editor(trip) && validState() && request.resource.data.rev == resource.data.rev + 1;
+      allow delete: if false;
+    }
+    match /{all=**} {allow read, write: if false;}
+  }
+}
