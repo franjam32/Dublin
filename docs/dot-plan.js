@@ -57,7 +57,7 @@ ${deadline}
 ${exclusionNote}
 ${busyNote}
 
-Comprueba apertura y horarios festivos para esa fecha, precio total o por persona (indica cuál), necesidad de entradas, tiempo de trayecto y fuente. No inventes disponibilidad ni distancia; etiqueta estimaciones y datos que no puedas verificar. Da enlaces oficiales y Google Maps. No reserves ni cambies nada en mi nombre. Ordena por ajuste a mi tiempo y presupuesto, y espera a que elija.
+Comprueba apertura y horarios festivos para esa fecha, precio total o por persona (indica cuál), necesidad de entradas, tiempo de trayecto y fuente. No inventes disponibilidad ni distancia; etiqueta estimaciones y datos que no puedas verificar. Da enlaces oficiales y Google Maps. Para establecimientos, revisa opiniones reales y recientes: indica valoración, número de reseñas y fuente/fecha de consulta si están verificados, y resume lo que más valoran y alguna pega recurrente; si no está comprobado, dilo. Incluye una foto pública auténtica o un enlace a la galería del lugar. Para mostrar una miniatura solo usa una foto identificada de Wikimedia Commons con autor y licencia CC BY, CC BY-SA, CC0 o dominio público contrastados; no copies fotos de Google Maps u otras páginas sin permiso. No reserves ni cambies nada en mi nombre. Ordena por ajuste a mi tiempo y presupuesto, y espera a que elija.
 
 Cuando elija uno, devuélveme SOLO una ficha de texto copiable (no un archivo, no Markdown, un campo por línea) con este formato. Fecha y hora locales; coste TOTAL del grupo en euros, "desconocido" si no se ha verificado; duración incluye visita, no ida/vuelta; sin datos personales ni localizadores.
 PLAN DUBLÍN
@@ -70,6 +70,11 @@ Coste total: [número o desconocido]
 Lugar: [dirección o nombre exacto, ciudad]
 Web: [URL https oficial o vacío]
 Clima: Interior | Exterior | Flexible
+Opiniones: [valoración, reseñas, aspectos positivos/negativos verificados o no comprobado]
+Fuente opiniones: [URL HTTPS o vacío]
+Fotos: [enlace HTTPS a galería oficial, Maps o ficha de Wikimedia Commons, o vacío]
+Imagen Commons: [URL HTTPS directa de upload.wikimedia.org/wikipedia/commons/ o vacío]
+Crédito foto: [autor y licencia de Commons si se incluye imagen, o vacío]
 Notas: [motivo, horarios verificados, margen, enlaces de fuentes o datos por confirmar; en una sola línea]
 FIN PLAN
 `};
@@ -90,7 +95,7 @@ export function parseDotPlan(raw){
     const i=l.indexOf(':');if(i<1)throw Error('Cada campo debe estar en una sola línea.');
     const key=normalize(l.slice(0,i));if(Object.hasOwn(o,key))throw Error('Campo repetido: '+key);o[key]=l.slice(i+1).trim();
   }
-  const allowed=['titulo','fecha','hora','duracion','tipo','coste total','lugar','web','clima','notas'];
+  const allowed=['titulo','fecha','hora','duracion','tipo','coste total','lugar','web','clima','notas','opiniones','fuente opiniones','fotos','imagen commons','credito foto'];
   if(Object.keys(o).some(k=>!allowed.includes(k)))throw Error('La ficha contiene campos no admitidos.');
   const title=safeText(o.titulo,'Título',160,true),date=clean(o.fecha),time=clean(o.hora),duration=Number(clean(o.duracion).replace(/\s*min(?:utos)?$/i,''));
   if(!TRIP_DATES.includes(date))throw Error('La fecha debe estar entre el 26 y 31 de diciembre de 2026.');
@@ -101,7 +106,9 @@ export function parseDotPlan(raw){
   const place=safeText(o.lugar,'Lugar',280,true);let link=safeText(o.web,'Web',1000);
   if(link){try{let u=new URL(link);if(u.protocol!=='https:'||u.username||u.password)throw Error();link=u.href}catch{throw Error('La web debe ser una URL HTTPS válida.')}}
   const weather=({'interior':'inside','exterior':'outside','flexible':'any'})[normalize(o.clima)];if(!weather)throw Error('Clima debe ser Interior, Exterior o Flexible.');
-  return {title,date,time,minutes:duration,cat,cost,place,link,weather,notes:safeText(o.notas,'Notas',2000),status:'planned',priority:'normal',reservation:''};
+  const reviews=safeText(o.opiniones,'Opiniones',1000),reviewSource=extraHttps(o['fuente opiniones'],'Fuente de opiniones'),photoPage=extraHttps(o.fotos,'Fotos'),photoThumb=extraHttps(o['imagen commons'],'Imagen Commons'),photoCredit=safeText(o['credito foto'],'Crédito foto',300);
+  if(photoThumb&&!licensedPhoto({photoPage,photoThumb,photoCredit}))throw Error('Una miniatura debe proceder de Wikimedia Commons e incluir su ficha, autor y licencia. Puedes dejar el campo Imagen Commons vacío y mantener solo el enlace.');
+  return {title,date,time,minutes:duration,cat,cost,place,link,weather,reviews,reviewSource,photoPage,photoThumb,photoCredit,notes:safeText(o.notas,'Notas',2000),status:'planned',priority:'normal',reservation:''};
 }
 export function validatePlacement(db,proposal,replaceId=''){
   const date=proposal.date,from=minutes(proposal.time),n=Number(proposal.minutes);
@@ -217,4 +224,12 @@ export const DOT_INTERESTS=Object.freeze({
 export function safeInterests(aim,selected){
  let allowed=DOT_INTERESTS[aim]||[];
  return [...new Set(Array.isArray(selected)?selected:[])].filter(x=>allowed.includes(x)).slice(0,allowed.length);
+}
+
+export function extraHttps(v,label='Enlace'){
+ const s=safeText(v,label,1500);if(!s)return '';
+ try{const u=new URL(s);if(u.protocol!=='https:'||u.username||u.password)throw Error();return u.href}catch{throw Error(label+' debe ser una URL HTTPS válida.')}
+}
+export function licensedPhoto({photoPage,photoThumb,photoCredit}={}){
+ try{const p=new URL(photoPage),t=new URL(photoThumb);return p.protocol==='https:'&&p.hostname==='commons.wikimedia.org'&&/^\/wiki\/File:/i.test(decodeURIComponent(p.pathname))&&t.protocol==='https:'&&t.hostname==='upload.wikimedia.org'&&t.pathname.startsWith('/wikipedia/commons/')&&!p.username&&!p.password&&!t.username&&!t.password&&String(photoCredit||'').length>=6&&String(photoCredit||'').length<=300&&/(CC[ -]?(BY|0)|Creative Commons|public domain|dominio público)/i.test(photoCredit)}catch{return false}
 }

@@ -132,3 +132,20 @@ html[data-theme=dark] .wx-cloud{stroke:#bcd3de;fill:#6c909d55}html[data-theme=da
 .interest-row .choice span{font-size:.78rem;min-height:42px;padding:8px 10px;border-color:var(--line)}
 .dot-refinement .muted{margin:10px 0 0;font-size:.76rem}
 @media(max-width:700px){.wx-sky{padding:17px}.wx-sky-top .wx-icon{width:72px;height:72px}.wx-large-temp{font-size:4.15rem}.wx-place{font-size:1.6rem}.wx-hour-panel{padding:13px}.wx-hour{flex-basis:100px;padding:9px 5px}.wx-hour-scroll{gap:7px}.wx-details>div{padding:8px 6px}.wx-day-row{grid-template-columns:46px 32px minmax(0,1fr) minmax(0,1fr);gap:5px;padding:8px 6px}.wx-day-row .wx-icon{width:30px;height:30px}.wx-day-risk{font-size:.68rem}.wx-day-risk small{font-size:.62rem}.wx-day-range small{font-size:.66rem}.wx-day-range b{font-size:1.1rem}.wx-day-range{gap:3px}.wx-control .filter-pills button{padding:8px 11px;font-size:.75rem}.wx-demo-label{font-size:.6rem}}
+
+/* V2.3: travel wallet, prep checklist and sourced visitor information */
+.travel-prep-banner{background:var(--soft);border-color:var(--line)}
+.travel-prep-banner h2{margin-bottom:3px}.travel-prep-banner .eyebrow{color:var(--green)}
+.ticket-vault{border-color:var(--gold);background:var(--surface)}.ticket-vault.vault-ready{border-color:var(--green);background:var(--soft)}
+.ticket-card{border-radius:18px}.ticket-card h2{font-size:1.26rem;margin:10px 0}
+.ticket-card>.row>.muted{font-size:.77rem}.ticket-header{margin:18px 0 10px}
+.ticket-doc{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:var(--bg);display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+.ticket-doc strong{display:block;font-size:.88rem}.ticket-doc small{display:block;color:var(--sub);font-size:.73rem;margin-top:3px}
+.ticket-action-row{margin-top:8px}
+.prep-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 2px;min-height:52px}
+.prep-row:last-child{border-bottom:0}.prep-row span{flex:1;font-size:.94rem;line-height:1.4}.prep-check{min-height:44px;width:44px;min-width:44px;padding:0;border-radius:12px;font-size:23px;color:var(--green)}
+.prep-check.checked{background:var(--soft);border-color:var(--green)}.prep-check.checked+span{color:var(--sub)}
+.visit-reviews{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);margin-top:10px;font-size:.85rem}
+.visit-reviews p{font-size:.84rem;margin-top:4px;color:var(--sub)}
+.travel-photo{margin:12px 0 5px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--bg)}
+.travel-photo img{width:100%;max-height:300px;object-fit:cover;display:block}.travel-photo figcaption{font-size:.72rem;color:var(--sub);padding:8px;overflow-wrap:anywhere}
