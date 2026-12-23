@@ -149,3 +149,14 @@ html[data-theme=dark] .wx-cloud{stroke:#bcd3de;fill:#6c909d55}html[data-theme=da
 .visit-reviews p{font-size:.84rem;margin-top:4px;color:var(--sub)}
 .travel-photo{margin:12px 0 5px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--bg)}
 .travel-photo img{width:100%;max-height:300px;object-fit:cover;display:block}.travel-photo figcaption{font-size:.72rem;color:var(--sub);padding:8px;overflow-wrap:anywhere}
+
+/* V2.4 · curated local photographic guide */
+.real-photo{margin:10px 0 12px;overflow:hidden;border-radius:13px;border:1px solid var(--line);background:var(--soft)}
+.real-photo img{display:block;width:100%;height:auto;max-height:210px;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}
+.real-photo figcaption{padding:7px 10px 8px;line-height:1.28;color:var(--sub);font-size:.72rem;overflow-wrap:anywhere}
+.real-photo figcaption strong{display:block;color:var(--ink);font-weight:650;margin-bottom:3px}
+.real-photo figcaption span{display:block}.real-photo a{font-size:inherit;color:var(--green)}
+.compact-photo img{max-height:156px;aspect-ratio:16/8}
+.photo-cache-band{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;margin:12px 0;background:var(--soft);border-radius:12px}
+.photo-cache-band small{display:block;color:var(--sub);font-size:.75rem}
+@media(max-width:600px){.real-photo img{max-height:190px}.compact-photo img{max-height:140px}.real-photo figcaption{font-size:.69rem}.photo-cache-band button{min-height:44px}}
