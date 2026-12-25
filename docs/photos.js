@@ -417,6 +417,50 @@ export const photoIndex = {
     "source": "https://commons.wikimedia.org/wiki/File:The_Palace_Bar%2C_a_bar_at_21_Fleet_St%2C_Temple_Bar%2C_Dublin_2%2C_D02_H950%2C_Ireland_02.jpg",
     "width": 650,
     "height": 650
+  },
+  "croke": {
+    "id": "croke",
+    "path": "photos/croke.webp",
+    "caption": "Croke Park · interior del estadio",
+    "author": "Silviadigicomp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_of_Croke_Park%2C_Dublin.jpg",
+    "width": 850,
+    "height": 391
+  },
+  "kilkenny": {
+    "id": "kilkenny",
+    "path": "photos/kilkenny.webp",
+    "caption": "Kilkenny Castle desde los jardines",
+    "author": "Tyr275",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kilkenny_Castle_Grounds.jpg",
+    "width": 850,
+    "height": 481
+  },
+  "stoney": {
+    "id": "stoney",
+    "path": "photos/stoney.webp",
+    "caption": "Manor Street, Stoneybatter",
+    "author": "William Murphy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stoneybatter_Area_Of_Dublin_%28Manor_Street%29_-_panoramio.jpg",
+    "width": 850,
+    "height": 567
+  },
+  "medieval": {
+    "id": "medieval",
+    "path": "photos/medieval.webp",
+    "caption": "Interior del museo medieval de Kilkenny",
+    "author": "NTF30",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Medieval_Mile_Museum.jpg",
+    "width": 850,
+    "height": 413
   }
 };
 export const photoAliases = [

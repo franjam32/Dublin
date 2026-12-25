@@ -123,19 +123,51 @@ export function validatePlacement(db,proposal,replaceId=''){
   const next=fixedWindows(db,date).find(f=>f.from>=to);
   return {day:d,replace,shortMargin:!!next&&next.from-to<30};
 }
-export function swapFlexible(db,a,b){
+// A swap is planned without mutating storage. Keep dates, bookings, completed items and event-specific plans safe.
+const dayLabels={'26':'Sábado','27':'Domingo','28':'Lunes','29':'Martes','30':'Miércoles','31':'Jueves'};
+function shiftTitle(title,from,to){
+  const t=String(title||'');
+  return t.replace(/^(domingo|lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado)(?:\s*,)?\s+(\d{1,2})(\b)/i,(m,_w,n,b)=>n===from?dayLabels[to]+' '+to+b:m).replace(/^(día|dia)\s+(\d{1,2})(\b)/i,(m,w,n,b)=>n===from?w+' '+to+b:m);
+}
+function swapPinned(item,target,catalog){
+  if(!canSwap(item)||item.cat==='Reserva'||item.fixed===true||item.locked===true)return 'Protegido';
+  const p=catalog.find(c=>c.id===(item.catalogId||item.id))||catalog.find(c=>venueKey(c.title)===venueKey(item.title));
+  const allowed=p?.days||item.days;
+  if(Array.isArray(allowed)&&!allowed.includes(target))return 'No disponible en el otro día';
+  return '';
+}
+export function previewFlexibleSwap(db,a,b,catalog=[]){
   if(a===b||!TRIP_DATES.includes('2026-12-'+a)||!TRIP_DATES.includes('2026-12-'+b))throw Error('Selecciona dos días distintos.');
-  const one=db.days.find(d=>d.d===a),two=db.days.find(d=>d.d===b);
-  const left=one.items.filter(canSwap),right=two.items.filter(canSwap),keep1=one.items.filter(i=>!canSwap(i)),keep2=two.items.filter(i=>!canSwap(i));
-  for(const [items,d,kept] of [[right,a,keep1],[left,b,keep2]]){
+  const one=db.days.find(d=>d.d===a),two=db.days.find(d=>d.d===b);if(!one||!two)throw Error('Día no encontrado.');
+  const partition=(d,target)=>{const move=[],keep=[];for(const item of d.items){const sameReservation=db.reservations.some(r=>r.state==='reserved'&&r.date==='2026-12-'+d.d&&venueKey(r.title)&&venueKey(r.title)===venueKey(item.title));const reason=sameReservation?'Reserva confirmada de esta fecha':swapPinned(item,target,catalog);if(reason)keep.push({item,reason});else move.push(item)}return {move,keep}};
+  const left=partition(one,b),right=partition(two,a),errors=[],warnings=[];
+  const reserved=d=>db.reservations.filter(r=>r.state==='reserved'&&r.date==='2026-12-'+d);
+  for(const [items,d,kept] of [[right.move,a,left.keep],[left.move,b,right.keep]]){
     const fixed=fixedWindows(db,'2026-12-'+d);
+    if(reserved(d).some(r=>minutes(r.time)==null)&&items.length)warnings.push(dayLabels[d]+' '+d+': hay una reserva sin hora; comprueba el margen.');
     for(const i of items){
-      const f=minutes(i.time);if(f==null)continue;const t=Math.min(1440,f+(Number(i.minutes)||60));
-      if(fixed.some(x=>f<x.to&&t>x.from)||kept.some(x=>{let k=minutes(x.time);return x.status!=='skip'&&k!=null&&f<k+(Number(x.minutes)||60)&&t>k}))throw Error('El intercambio coincidiría con un plan fijo o completado del día '+d+'. Ajusta los planes individualmente.');
+      const f=minutes(i.time);if(f==null){if(fixed.length)warnings.push(dayLabels[d]+' '+d+': «'+i.title+'» no tiene hora; verifica que no coincide con reservas.');continue}
+      const t=Math.min(1440,f+(Number(i.minutes)||60));
+      if(fixed.some(x=>f<x.to&&t>x.from)||kept.some(({item:x})=>{let k=minutes(x.time);return x.status!=='skip'&&k!=null&&f<k+(Number(x.minutes)||60)&&t>k}))errors.push(dayLabels[d]+' '+d+': «'+i.title+'» coincide con un plan protegido.');
+      else if(fixed.some(x=>(x.from>=t&&x.from-t<30)||(f>=x.to&&f-x.to<30)))warnings.push(dayLabels[d]+' '+d+': menos de 30 min entre «'+i.title+'» y una reserva.');
     }
   }
-  one.items=[...keep1,...right];two.items=[...keep2,...left];
-  return {moved:left.length+right.length};
+  const moved=left.move.length+right.move.length;
+  const headings=moved>0&&!left.keep.length&&!right.keep.length&&!reserved(a).length&&!reserved(b).length;
+  return {a,b,left,right,moved,errors,warnings,headings,one,two,bookingCounts:[reserved(a).length,reserved(b).length]};
+}
+export function swapFlexible(db,a,b,catalog=[],options={}){
+  const plan=previewFlexibleSwap(db,a,b,catalog);
+  if(plan.errors.length)throw Error(plan.errors[0]+' Ajusta los planes individualmente.');
+  if(!plan.moved)return {moved:0,headings:false};
+  const {one,two,left,right}=plan;
+  // Preserve all item fields and IDs. A redundant, matching date field follows a moved activity, if present.
+  const relocate=(items,from,to)=>items.map(i=>i.date==='2026-12-'+from?{...i,date:'2026-12-'+to}:i);
+  one.items=[...left.keep.map(x=>x.item),...relocate(right.move,b,a)];
+  two.items=[...right.keep.map(x=>x.item),...relocate(left.move,a,b)];
+  const headings=!!options.headings&&plan.headings;
+  if(headings){const title=one.title,theme=one.theme;one.title=shiftTitle(two.title,b,a);two.title=shiftTitle(title,a,b);one.theme=two.theme;two.theme=theme;}
+  return {moved:plan.moved,headings};
 }
 
 // V2.1: keep venue matching local; only a reviewed list of public place names is copied.

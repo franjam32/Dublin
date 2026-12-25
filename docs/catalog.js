@@ -177,6 +177,7 @@ export const catalog = [
     "option": "Plan B de interior",
     "preferredDays": [
       "28",
+      "29",
       "30"
     ],
     "photoId": "epic"
@@ -309,6 +310,7 @@ export const catalog = [
     "option": "Prioritario si hay entradas",
     "preferredDays": [
       "28",
+      "29",
       "30"
     ],
     "photoId": "kilmainham"
@@ -428,6 +430,7 @@ export const catalog = [
     "photoId": "howthport",
     "option": "Recomendado",
     "preferredDays": [
+      "28",
       "29"
     ]
   },
@@ -452,6 +455,7 @@ export const catalog = [
     "minutes": 90,
     "photoId": "malcastle",
     "preferredDays": [
+      "28",
       "29"
     ]
   },
@@ -475,6 +479,7 @@ export const catalog = [
     "minutes": 90,
     "option": "Recomendado si el tiempo acompaña",
     "preferredDays": [
+      "28",
       "29"
     ],
     "photoId": "malcastle"
@@ -657,8 +662,8 @@ export const catalog = [
     "region": "Smithfield",
     "weather": "inside",
     "place": "National Museum of Ireland Collins Barracks Dublin",
-    "notes": "Entrada general gratuita; recorridos festivos el 28 de diciembre sujetos a aforo.",
-    "link": "https://source.museum.ie/en-IE/News/Christmas-New-Year-Opening-Hours-at-the-Museum",
+    "notes": "Museo gratuito en un antiguo cuartel: historia militar irlandesa, Soldiers & Chiefs y diseño. El martes 29 a las 14:00 hay visita guiada gratuita «From Barracks to Museum», por orden de llegada, sin reserva; plazas limitadas.",
+    "link": "https://source.museum.ie/en-IE/Museums/Decorative-Arts-History/Events/2026/Q4-Oct-to-Dec/Christmas-tours-at-Collins-Barracks",
     "cost": 0,
     "days": [
       "27",
@@ -667,10 +672,14 @@ export const catalog = [
       "30",
       "31"
     ],
-    "hours": "Programa oficial 2026: 28 dic 13–17 h; consulta el resto de jornadas.",
+    "hours": "Martes 29: museo 10:00–17:00; visita especial 14:00. Programa oficial consultado 25/12.",
     "icon": "🏛",
     "minutes": 90,
-    "photoId": "collins"
+    "photoId": "collins",
+    "preferredDays": [
+      "29"
+    ],
+    "option": "Plan B · interior"
   },
   {
     "id": "guinness",
@@ -718,6 +727,7 @@ export const catalog = [
     "preferredDays": [
       "27",
       "28",
+      "29",
       "30"
     ],
     "pub": true
@@ -871,6 +881,7 @@ export const catalog = [
     "option": "Solo con buen tiempo",
     "photoId": "cliff",
     "preferredDays": [
+      "28",
       "29"
     ]
   },
@@ -896,6 +907,7 @@ export const catalog = [
     "option": "Plan B costero",
     "photoId": "abbey",
     "preferredDays": [
+      "28",
       "29"
     ]
   },
@@ -921,6 +933,7 @@ export const catalog = [
     "option": "Solo con buen tiempo",
     "photoId": "baily",
     "preferredDays": [
+      "28",
       "29"
     ]
   },
@@ -1123,6 +1136,193 @@ export const catalog = [
     "option": "Alternativa de pub",
     "photoId": "palace",
     "pub": true
+  },
+  {
+    "id": "croke",
+    "title": "Croke Park · Stadium Tour y GAA Museum",
+    "cat": "Visita",
+    "region": "Dublín norte",
+    "weather": "any",
+    "place": "GAA Museum, Croke Park, St Joseph’s Avenue, Dublin 3",
+    "notes": "Estadio de 82.300 espectadores: túnel, vestuarios, gradas y museo interactivo de deportes gaélicos. Tour en inglés, 90 min + unos 30 min de museo. Adulto 18 €, estudiante con identificación 14,50 €; para 3, 50,50 € con un estudiante o 54 € sin descuento. Evitar el Skyline expuesto si hace viento.",
+    "link": "https://crokepark.ie/stadiumtour",
+    "cost": 54,
+    "days": [
+      "28",
+      "29"
+    ],
+    "hours": "28 y 29 dic: 10:00–17:00. Horario de tours de diciembre: 11:00, 13:00, 15:00; comprobar plazas en la web. Cerrado 30 dic–1 ene.",
+    "icon": "⚽",
+    "minutes": 120,
+    "time": "11:00",
+    "option": "Plan B · deportivo",
+    "preferredDays": [
+      "29"
+    ],
+    "photoId": "croke"
+  },
+  {
+    "id": "kilkennytrip",
+    "title": "Kilkenny por libre · excursión medieval",
+    "cat": "Visita",
+    "region": "Kilkenny",
+    "weather": "any",
+    "place": "Kilkenny Castle, The Parade, Kilkenny",
+    "notes": "Jornada en tren desde Dublin Heuston hasta Kilkenny MacDonagh, aproximadamente 1 h 30–1 h 45 por trayecto. Castillo (audioguía en español, 20 € para dos adultos y un joven de 12–17), casco histórico, comida y museo medieval opcional. Billetes de tren desde 9,99 € por adulto y trayecto según tarifa publicada; precio y horario festivo sin confirmar. Si llueve, priorizar interiores. El tiempo total de jornada es orientativo, incluyendo traslados.",
+    "link": "https://www.irishrail.ie/en-ie/",
+    "cost": null,
+    "days": [
+      "28",
+      "29",
+      "30"
+    ],
+    "hours": "Castillo 09:30–17:00 (última entrada 16:30); el 29 hay servicio ferroviario festivo revisado. Verificar los horarios de ida y vuelta antes de decidir.",
+    "icon": "🏰",
+    "minutes": 540,
+    "time": "09:00",
+    "option": "Plan B · día completo",
+    "preferredDays": [
+      "29"
+    ],
+    "photoId": "kilkenny"
+  },
+  {
+    "id": "kilkennycastle",
+    "title": "Kilkenny Castle",
+    "cat": "Visita",
+    "region": "Kilkenny",
+    "weather": "inside",
+    "place": "Kilkenny Castle, The Parade, Kilkenny",
+    "notes": "Castillo del siglo XII y estancias victorianas. Audioguía en español; entrada libre 8 € adulto y 4 € joven 12–17 o estudiante con carnet. Jardines opcionales, según tiempo. Añadir por separado solo si no has elegido ya la excursión completa a Kilkenny.",
+    "link": "https://www.kilkennycastle.ie/tickets-and-times/",
+    "cost": 20,
+    "days": [
+      "28",
+      "29",
+      "30"
+    ],
+    "hours": "09:30–17:00, última entrada 16:30; cerrado 25–27 dic, 29 abierto según horario publicado.",
+    "icon": "🏰",
+    "minutes": 90,
+    "option": "Parte de la excursión medieval",
+    "preferredDays": [
+      "29"
+    ],
+    "photoId": "kilkenny"
+  },
+  {
+    "id": "medieval",
+    "title": "Museum of Medieval Kilkenny",
+    "cat": "Museo",
+    "region": "Kilkenny",
+    "weather": "inside",
+    "place": "St Mary’s Lane, Kilkenny, Ireland",
+    "notes": "Museo en la antigua iglesia de St Mary’s: arqueología y vida de la ciudad medieval. Visita libre unos 90 min. Tarifa online publicada 16,50 € adulto y 13,50 € estudiante; tarifa infantil y familiar sujeta a condiciones. Comprobar apertura festiva y precio de los tres antes de salir.",
+    "link": "https://www.museumofmedievalkilkenny.ie/plan-your-visit/",
+    "cost": null,
+    "days": [
+      "28",
+      "29",
+      "30"
+    ],
+    "hours": "Horario habitual publicado 09:00–18:00; última entrada 16:30. Horario especial del 29 no verificado.",
+    "icon": "🏛",
+    "minutes": 90,
+    "option": "Parte de la excursión medieval",
+    "preferredDays": [
+      "29"
+    ],
+    "photoId": "medieval"
+  },
+  {
+    "id": "stoney",
+    "title": "Stoneybatter · barrio histórico",
+    "cat": "Visita",
+    "region": "Stoneybatter",
+    "weather": "any",
+    "place": "Manor Street, Stoneybatter, Dublin 7",
+    "notes": "Paseo por un barrio local próximo a Collins Barracks; cafés, tiendas y pubs tradicionales. Ideal para terminar la tarde si escampa. Si vais a un pub, confirmar admisión de menores y horario.",
+    "link": "https://www.google.com/maps/search/?api=1&query=Manor+Street+Stoneybatter+Dublin",
+    "cost": 0,
+    "days": [
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "hours": "Paseo libre; horarios de establecimientos independientes.",
+    "icon": "☘",
+    "minutes": 60,
+    "option": "Plan B · barrio y pubs",
+    "preferredDays": [
+      "29"
+    ],
+    "photoId": "stoney"
   }
 ];
 export const references = {"weather": "https://www.met.ie/weather-forecast/dublin-city", "warnings": "https://www.met.ie/warnings", "howth": "https://www.met.ie/weather-forecast/howth-co.-dublin", "galway": "https://www.met.ie/weather-forecast/galway-city-galway", "moherweather": "https://www.cliffsofmoher.ie/your-visit/visiting-the-cliffs/weather-and-when-to-visit/", "moher": "https://www.civitatis.com/es/dublin/excursion-acantilados-moher/", "guinness": "https://www.guinness-storehouse.com/", "gaol": "https://www.kilmainhamgaolmuseum.ie/", "gaoltickets": "https://kilmainhamgaol.admit-one.eu/index.php?ev=TOUR&language=ENG&p=calendar&s=OPW_KILM", "market": "https://twinkletown.ie/smithfield-square/", "tfi": "https://www.transportforireland.ie/", "rail": "https://www.irishrail.ie/", "bike": "https://www.dublinbikes.ie/", "phoenix": "https://www.phoenixparkbikes.com/", "mongol": "https://mongolianbbq.ie/menus/", "free": "https://www.guruwalk.com/es/dublin", "wicklow": "https://www.civitatis.com/es/dublin/excursion-wicklow/", "epic": "https://epicchq.com/", "museum": "https://www.museum.ie/en-IE/Museums/Archaeology", "kells": "https://www.visittrinity.ie/book-of-kells-experience/", "festival": "https://nyfdublin.com/", "wonder": "https://www.wonderlights.ie/"};
+
+export const tuesdayIdeas = [
+  {
+    "title": "Dublín deportivo y cultural",
+    "badge": "Deporte · medio día",
+    "photo": "croke",
+    "steps": [
+      "11:00 · Croke Park: estadio y GAA Museum",
+      "13:15 · Comer en el centro",
+      "Tarde · EPIC o Temple Bar, si aún no habéis ido."
+    ],
+    "summary": "Tour y museo: 50,50–54 € para tres según acreditación; evitar Skyline si sopla viento.",
+    "places": [
+      "croke",
+      "epic",
+      "templepub"
+    ],
+    "links": []
+  },
+  {
+    "title": "Kilkenny medieval por libre",
+    "badge": "Excursión · día completo",
+    "photo": "kilkennytrip",
+    "steps": [
+      "Mañana · Tren directo Heuston–Kilkenny MacDonagh (consultar horario festivo).",
+      "Mediodía · Castillo con audioguía en español y comida en el casco histórico.",
+      "Tarde · Museo medieval o callejuelas y regreso en tren."
+    ],
+    "summary": "Castillo 20 € para tres; tren desde 9,99 €/adulto/trayecto, no es un precio confirmado. Día flexible ante lloviznas.",
+    "places": [
+      "kilkennytrip"
+    ],
+    "links": [
+      [
+        "Castillo",
+        "https://www.kilkennycastle.ie/tickets-and-times/"
+      ],
+      [
+        "Museo medieval",
+        "https://www.museumofmedievalkilkenny.ie/plan-your-visit/"
+      ],
+      [
+        "Horarios festivos de tren",
+        "https://www.irishrail.ie/en-ie/news/late-night-dart-and-commuter-services-christmas-2026"
+      ]
+    ]
+  },
+  {
+    "title": "Dublín histórico y económico",
+    "badge": "Interior · flexible",
+    "photo": "collins",
+    "steps": [
+      "09:15 · Consultar cancelaciones de Kilmainham Gaol, si se desea.",
+      "14:00 · Visita guiada gratuita «From Barracks to Museum» en Collins Barracks.",
+      "Tarde · Stoneybatter y cena en un pub tradicional."
+    ],
+    "summary": "Collins Barracks es gratuito, con plazas limitadas por orden de llegada; Kilmainham solo si hay entradas.",
+    "places": [
+      "gaol",
+      "collins",
+      "stoney"
+    ],
+    "links": []
+  }
+];
