@@ -1258,6 +1258,51 @@ export const catalog = [
       "29"
     ],
     "photoId": "stoney"
+  },
+  {
+    "id": "osheas",
+    "title": "O’Shea’s Irish Restaurant",
+    "cat": "Comida",
+    "region": "Centro",
+    "weather": "inside",
+    "place": "23 Anglesea Street, Temple Bar, Dublin 2",
+    "notes": "Restaurante irlandés tradicional: estofados, fish & chips y cocina casera. Menú y apertura festiva por comprobar.",
+    "link": "https://osheastemplebar.net/",
+    "cost": null,
+    "days": [
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "hours": "Comprobar horario especial de Navidad y precios antes de ir.",
+    "icon": "🍽",
+    "minutes": 60,
+    "pub": true
+  },
+  {
+    "id": "brassmonkey",
+    "title": "The Brass Monkey",
+    "cat": "Comida",
+    "region": "Howth",
+    "weather": "inside",
+    "place": "12 West Pier, Howth, Dublin",
+    "notes": "Pescado fresco, marisco, tapas y platos para compartir junto al puerto. La web oficial publica horarios ordinarios; confirmar apertura festiva, carta y disponibilidad.",
+    "link": "https://www.brassmonkey.ie/",
+    "cost": null,
+    "days": [
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "hours": "Horario de Navidad no verificado.",
+    "icon": "🍽",
+    "minutes": 75,
+    "preferredDays": [
+      "28",
+      "29"
+    ]
   }
 ];
 export const references = {"weather": "https://www.met.ie/weather-forecast/dublin-city", "warnings": "https://www.met.ie/warnings", "howth": "https://www.met.ie/weather-forecast/howth-co.-dublin", "galway": "https://www.met.ie/weather-forecast/galway-city-galway", "moherweather": "https://www.cliffsofmoher.ie/your-visit/visiting-the-cliffs/weather-and-when-to-visit/", "moher": "https://www.civitatis.com/es/dublin/excursion-acantilados-moher/", "guinness": "https://www.guinness-storehouse.com/", "gaol": "https://www.kilmainhamgaolmuseum.ie/", "gaoltickets": "https://kilmainhamgaol.admit-one.eu/index.php?ev=TOUR&language=ENG&p=calendar&s=OPW_KILM", "market": "https://twinkletown.ie/smithfield-square/", "tfi": "https://www.transportforireland.ie/", "rail": "https://www.irishrail.ie/", "bike": "https://www.dublinbikes.ie/", "phoenix": "https://www.phoenixparkbikes.com/", "mongol": "https://mongolianbbq.ie/menus/", "free": "https://www.guruwalk.com/es/dublin", "wicklow": "https://www.civitatis.com/es/dublin/excursion-wicklow/", "epic": "https://epicchq.com/", "museum": "https://www.museum.ie/en-IE/Museums/Archaeology", "kells": "https://www.visittrinity.ie/book-of-kells-experience/", "festival": "https://nyfdublin.com/", "wonder": "https://www.wonderlights.ie/"};
