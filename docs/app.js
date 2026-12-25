@@ -1,4 +1,4 @@
-import {catalog,references,tuesdayIdeas} from './catalog.js';
+import {catalog,references,tuesdayIdeas} from './catalog.js?v=251';
 import {publicPhoto,photosForDay,photoPaths} from './photos.js';
 import * as cloud from './cloud.js';
 import {AIMS,BUDGETS,DURATIONS,TRIP_DATES,isFixed,canSwap,buildDotPrompt,parseDotPlan,validatePlacement,swapFlexible,previewFlexibleSwap,hhmm,plannedVenueNames,duplicateVenue,DOT_INTERESTS,safeInterests,licensedPhoto} from './dot-plan.js';
